@@ -1,0 +1,163 @@
+/* ---------- ЦВЕТОВАЯ ПАЛИТРА ---------- */
+:root {
+  --bg-main: #f1f5f9;      /* Чуть более глубокий серый фон */
+  --bg-card: #ffffff;
+  --text-dark: #0f172a;    /* Более контрастный темный */
+  --text-gray: #475569;
+  
+  --blue: #2563eb;         /* Яркий синий */
+  --blue-hover: #1d4ed8;
+  
+  --green: #16a34a;        /* Яркий зеленый */
+  --green-hover: #15803d;
+  
+  --red: #dc2626;          /* Красный для удаления */
+  --border: #e2e8f0;
+  --radius: 10px;          /* Чуть больше скругление */
+}
+
+/* ---------- БАЗОВЫЕ КАРТОЧКИ ---------- */
+.bg-card { background-color: var(--bg-card); }
+.border-card { border: 1px solid var(--border); }
+.rounded-custom { border-radius: var(--radius); }
+
+/* Цветные обводки у карточек в зависимости от статуса */
+.border-draft { border-left: 5px solid #94a3b8; } /* Серая полоска */
+.border-active { border-left: 5px solid var(--green); } /* Зеленая полоска */
+
+/* ---------- ЗАГОЛОВКИ И ТЕКСТ ---------- */
+.card-title {
+  font-weight: 600;
+  font-size: 1.125rem;
+  color: var(--text-dark);
+}
+.section-title {
+  font-weight: 700;
+  font-size: 1.75rem;
+  color: var(--text-dark);
+  letter-spacing: -0.025em;
+}
+
+/* ---------- ИНПУТЫ (С ЧЕТКОЙ ОБВОДКОЙ) ---------- */
+input, select, textarea {
+  border: 1px solid var(--border);
+  background-color: #ffffff;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius);
+  transition: all 0.2s ease;
+  font-size: 0.95rem;
+  width: 100%;
+  color: var(--text-dark);
+}
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--blue);
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15);
+}
+
+/* ---------- КНОПКИ ---------- */
+button, .btn {
+  transition: all 0.2s ease;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+/* Синяя кнопка (Создать, Редактировать) */
+.btn-primary { 
+  background-color: var(--blue); 
+  color: white; 
+  border: 1px solid transparent;
+}
+.btn-primary:hover { 
+  background-color: var(--blue-hover); 
+  transform: translateY(-1px);
+  box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.3);
+}
+
+/* Зеленая кнопка (Старт, Сохранить) */
+.btn-success { 
+  background-color: var(--green); 
+  color: white;
+  border: 1px solid transparent;
+}
+.btn-success:hover { 
+  background-color: var(--green-hover); 
+  transform: translateY(-1px);
+  box-shadow: 0 4px 6px -1px rgba(22, 163, 74, 0.3);
+}
+
+/* Серая кнопка (для отмены или "Ред." в черновике) */
+.btn-outline {
+  background-color: #f8fafc;
+  border: 1px solid var(--border);
+  color: var(--text-dark);
+}
+.btn-outline:hover {
+  background-color: #e2e8f0;
+  border-color: #94a3b8;
+}
+
+/* Красная кнопка (Удалить) */
+.btn-danger {
+  background-color: transparent;
+  color: var(--red);
+  border: none;
+}
+.btn-danger:hover {
+  color: #b91c1c;
+}
+
+/* ---------- БЕЙДЖИ (СТАТУСЫ) ---------- */
+.badge {
+  display: inline-block;
+  padding: 0.2rem 0.8rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border-radius: 9999px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.badge-draft {
+  background-color: #f1f5f9;
+  color: #64748b;
+  border: 1px solid #cbd5e1;
+}
+.badge-active {
+  background-color: #dcfce7;
+  color: #166534;
+  border: 1px solid #86efac;
+}
+
+/* ---------- ИГРОВАЯ КОМНАТА (ТЁМНАЯ ТЕМА) ---------- */
+.game-container {
+  background-color: #0f172a;
+  min-height: 100vh;
+}
+.game-question-box {
+  background-color: #1e293b;
+  border: 1px solid #334155;
+}
+.game-option-btn {
+  border: 1px solid #475569;
+  color: #e2e8f0;
+  background-color: transparent;
+  border-radius: var(--radius);
+  padding: 1rem 1.5rem;
+  font-size: 1.1rem;
+  text-align: left;
+}
+.game-option-btn:hover:not(:disabled) {
+  background-color: #334155;
+  border-color: #94a3b8;
+  transform: scale(1.01);
+}
+.game-option-selected {
+  border-color: #22c55e;
+  background-color: rgba(34, 197, 94, 0.15);
+  color: #86efac;
+  box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.3);
+}
+.game-option-disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
